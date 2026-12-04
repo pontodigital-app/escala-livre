@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Folha de Ponto</title>
+<title>Folha Escala Livre</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
@@ -62,7 +62,7 @@ body{
 .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .days{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .day{
-  display:grid;grid-template-columns:50px minmax(0,1fr) 88px;gap:8px;align-items:center;
+  display:grid;grid-template-columns:44px minmax(0,1fr) 80px;gap:8px;align-items:center;
   background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;
 }
 .day.rest{opacity:.55}
@@ -71,12 +71,8 @@ body{
 .wd{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .pill{display:none;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-fg);background:var(--accent);border-radius:4px;padding:1px 4px}
 .day.work .pill{display:block}
-.tm{display:grid;gap:6px;min-width:0}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0}
-body.t1 .pair.p2{display:none}
-body.t2 .pair.p0,body.t2 .pair.p1{display:none}
-.pl{display:none;grid-column:1/-1;font-size:11px;color:var(--muted)}
-body.t1 .pl{display:block}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0}
+body.t2 .tm .t[data-i="1"],body.t2 .tm .t[data-i="2"]{display:none}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{position:relative;display:block;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--fg);font-weight:400}
 .opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;opacity:0;cursor:pointer}
@@ -90,7 +86,7 @@ input.t{
   width:100%;min-width:0;height:44px;border:1px solid var(--line);border-radius:8px;
   background:var(--bg);color:var(--fg);font:600 17px var(--body);font-variant-numeric:tabular-nums;text-align:center;padding:0 4px;
 }
-input.t::placeholder{font-weight:400;font-size:13px;color:var(--muted)}
+input.t::placeholder{font-weight:400;font-size:12px;color:var(--muted)}
 input.t.bad{border-color:var(--bad);background:var(--bad-bg)}
 .sg{
   height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--accent);
@@ -161,19 +157,21 @@ input.t.bad{border-color:var(--bad);background:var(--bad-bg)}
 <div class="wrap">
   <header class="top">
     <h1>Folha de Ponto</h1>
-    <p>Registro de Frequência · JURISEG Segurança e Vigilância. Tudo fica só neste aparelho.</p>
+    <p>Controle de Horário Mensal · Escala Livre · JURISEG Prestação de Serviços. Tudo fica só neste aparelho.</p>
   </header>
 
   <section class="card" aria-label="Dados da folha">
     <div class="grid2">
-      <label class="f full">Nome do empregado<input id="nome" type="text" autocomplete="name" placeholder="Nome completo"></label>
+      <label class="f full">Nome do funcionário<input id="nome" type="text" autocomplete="name" placeholder="Nome completo"></label>
+      <label class="f full">Função<select id="funcao"></select></label>
+      <label class="f full" id="outroWrap" hidden>Qual é a sua função?<input id="funcaoOutro" type="text" placeholder="Digite sua função"></label>
       <label class="f">Mês<select id="mes"></select></label>
       <label class="f">Ano<input id="ano" type="text" inputmode="numeric" maxlength="4"></label>
-      <label class="f full">Horário de trabalho<input id="horario" type="text" placeholder="Ex.: 19:00 às 07:00"></label>
+      <label class="f full">Posto de serviço<input id="posto" type="text" placeholder="Local onde você trabalha"></label>
       <div class="f full" role="radiogroup" aria-label="Seu turno">
         <span>Seu turno</span>
         <div class="seg">
-          <label class="opt"><input type="radio" name="turno" value="1"><span><b>1º turno</b><small>Entrada, saída, entrada, saída</small></span></label>
+          <label class="opt"><input type="radio" name="turno" value="1"><span><b>1º turno</b><small>Entrada, int/entrada, int/saída, saída</small></span></label>
           <label class="opt"><input type="radio" name="turno" value="2"><span><b>2º turno</b><small>Entrada e saída</small></span></label>
         </div>
       </div>
@@ -188,7 +186,7 @@ input.t.bad{border-color:var(--bad);background:var(--bad-bg)}
         <button type="button" id="btnSigDel" class="btn ghost" hidden>Apagar</button>
       </div>
     </div>
-    <p class="hint">Você desenha uma vez. A mesma assinatura vale para cada dia e para o rodapé do empregado.</p>
+    <p class="hint">Você desenha uma vez. A mesma assinatura vale para todos os dias.</p>
   </section>
 
   <details class="card opts" open>
@@ -212,7 +210,6 @@ input.t.bad{border-color:var(--bad);background:var(--bad-bg)}
 </div>
 
 <div class="bar">
-  <button type="button" id="btnFoot" class="btn">Assinar rodapé</button>
   <button type="button" id="btnPdf" class="btn primary">Gerar PDF</button>
 </div>
 
@@ -270,7 +267,9 @@ input.t.bad{border-color:var(--bad);background:var(--bad-bg)}
 'use strict';
 var MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 var SEM=['dom','seg','ter','qua','qui','sex','sáb'];
-var PL=['Antes do intervalo','Depois do intervalo','Turno direto'];
+var FUNCOES={controlador:'Controlador(a) de acesso',vigia:'Vigia',cftv:'Operador(a) CFTV',tatico:'Tático',outro:'Outro'};
+var PH=['entrada','int/entrada','int/saída','saída'];
+var PN=['Entrada','Int/entrada','Int/saída','Saída'];
 var MK={ferias:'Férias',falta:'Falta',atestado:'Atestado',reciclagem:'Reciclagem',folga:'Folga'};
 function $(s){return document.querySelector(s);}
 function pad2(n){return (n<10?'0':'')+n;}
@@ -279,10 +278,14 @@ var store={
   set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 };
 
-var perfil=store.get('fp:perfil')||{nome:'',horario:''};
+var perfil=store.get('fl:perfil')||{nome:'',funcao:'',funcaoOutro:'',posto:''};
+function funcaoTexto(){
+  if(perfil.funcao==='outro')return (perfil.funcaoOutro||'').trim();
+  return FUNCOES[perfil.funcao]||'';
+}
 if(perfil.turno!=='1'&&perfil.turno!=='2')perfil.turno='2';
-/* 1º turno usa as colunas 0 a 3 da folha (com intervalo); 2º turno usa as colunas 4 e 5 (direto). */
-function turnoIdx(){return perfil.turno==='1'?[0,1,2,3]:[4,5];}
+/* 1º turno usa as 4 colunas (com intervalo); 2º turno usa só Entrada (0) e Saída (3). */
+function turnoIdx(){return perfil.turno==='1'?[0,1,2,3]:[0,3];}
 function filled(a){return turnoIdx().every(function(i){return valid(a[i]);});}
 function applyTurno(){
   document.body.classList.toggle('t1',perfil.turno==='1');
@@ -291,17 +294,16 @@ function applyTurno(){
   for(var j=0;j<r.length;j++){r[j].checked=(r[j].value===perfil.turno);}
 }
 var sig=store.get('fp:assinatura');
-var prefs=store.get('fp:prefs')||{multi:false};
 var now=new Date();
 var early=now.getDate()<=5;
 var mes=early?(now.getMonth()===0?12:now.getMonth()):now.getMonth()+1;
 var ano=(early&&now.getMonth()===0)?now.getFullYear()-1:now.getFullYear();
 var sheet,pending=null,fileOut=null;
 
-function sheetKey(){return 'fp:folha:'+ano+'-'+pad2(mes);}
+function sheetKey(){return 'fl:folha:'+ano+'-'+pad2(mes);}
 function loadSheet(){
   sheet=store.get(sheetKey())||{};
-  sheet.t=sheet.t||{};sheet.s=sheet.s||{};sheet.footOff=!!sheet.footOff;sheet.mark=sheet.mark||{};
+  sheet.t=sheet.t||{};sheet.s=sheet.s||{};sheet.mark=sheet.mark||{};
 }
 var saveTimer;
 function save(){
@@ -322,20 +324,20 @@ function toast(msg){
 /* ---------- montagem da tela ---------- */
 var selMes=$('#mes'),ol=$('#dias');
 for(var m=1;m<=12;m++){var om=document.createElement('option');om.value=m;om.textContent=m;selMes.appendChild(om);}
+var selFun=$('#funcao');
+(function(){
+  var o=document.createElement('option');o.value='';o.textContent='Escolha sua função';selFun.appendChild(o);
+  Object.keys(FUNCOES).forEach(function(k){var op=document.createElement('option');op.value=k;op.textContent=FUNCOES[k];selFun.appendChild(op);});
+})();
 
 for(var d=1;d<=31;d++){
   var li=document.createElement('li');li.className='day';li.dataset.d=d;
-  var pairs='';
-  for(var p=0;p<3;p++){
-    pairs+='<div class="pair p'+p+'"><span class="pl">'+PL[p]+'</span>';
-    for(var i=0;i<2;i++){
-      var idx=p*2+i;
-      pairs+='<input class="t" id="t-'+d+'-'+idx+'" data-d="'+d+'" data-i="'+idx+'" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="'+(i?'saída':'entrada')+'" aria-label="Dia '+d+', '+PL[p]+', '+(i?'saída':'entrada')+'">';
-    }
-    pairs+='</div>';
+  var ins='';
+  for(var i=0;i<4;i++){
+    ins+='<input class="t" id="t-'+d+'-'+i+'" data-d="'+d+'" data-i="'+i+'" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="'+PH[i]+'" aria-label="Dia '+d+', '+PN[i]+'">';
   }
   li.innerHTML='<div class="dn"><b>'+d+'</b><span class="wd"></span><button type="button" class="fgb" data-d="'+d+'" aria-label="Marcar folga no dia '+d+'">Folga</button></div>'+
-    '<div class="tm">'+pairs+'</div>'+
+    '<div class="tm">'+ins+'</div>'+
     '<div class="mk"><b class="mkt"></b><button type="button" class="mkx" data-d="'+d+'">Remover</button></div>'+
     '<button type="button" class="sg" data-d="'+d+'" aria-pressed="false">Assinar</button>';
   ol.appendChild(li);
@@ -347,10 +349,6 @@ function paintSign(li,d){
   b.innerHTML='';
   if(on){var im=document.createElement('img');im.alt='Assinado';im.src=sig.url;b.appendChild(im);}else{b.textContent='Assinar';}
 }
-function paintFoot(){
-  var on=!!(!sheet.footOff&&sig),b=$('#btnFoot');
-  b.classList.toggle('on',on);b.textContent=on?'Rodapé assinado':'Assinar rodapé';
-}
 function paintSigCard(){
   var box=$('#sigPrev');box.innerHTML='';
   if(sig){var im=document.createElement('img');im.alt='Sua assinatura';im.src=sig.url;box.appendChild(im);}
@@ -361,7 +359,9 @@ function paintSigCard(){
 function paint(){
   var max=dim();
   selMes.value=mes;$('#ano').value=ano;
-  $('#nome').value=perfil.nome||'';$('#horario').value=perfil.horario||'';
+  $('#nome').value=perfil.nome||'';$('#posto').value=perfil.posto||'';
+  selFun.value=perfil.funcao||'';$('#funcaoOutro').value=perfil.funcaoOutro||'';
+  $('#outroWrap').hidden=perfil.funcao!=='outro';
   applyTurno();
   for(var d=1;d<=31;d++){
     var li=ol.children[d-1];li.hidden=d>max;
@@ -372,13 +372,13 @@ function paint(){
     li.classList.remove('k-ferias','k-falta','k-atestado','k-reciclagem');
     if(mk){li.classList.add('k-'+mk);li.querySelector('.mkt').textContent=MK[mk];}
     var arr=sheet.t[d]||[];
-    for(var i=0;i<6;i++){
+    for(var i=0;i<4;i++){
       var inp=li.querySelector('[data-i="'+i+'"]');
       inp.value=arr[i]||'';inp.classList.toggle('bad',!!inp.value&&!valid(inp.value));
     }
     paintSign(li,d);
   }
-  paintFoot();paintSigCard();
+  paintSigCard();
 }
 
 /* ---------- digitação dos horários ---------- */
@@ -387,11 +387,11 @@ ol.addEventListener('input',function(e){
   var d=+el.dataset.d,i=+el.dataset.i,v=mask(el.value);
   el.value=v;
   el.classList.toggle('bad',v.length===5&&!valid(v));
-  var arr=sheet.t[d]||(sheet.t[d]=['','','','','','']);
+  var arr=sheet.t[d]||(sheet.t[d]=['','','','']);
   arr[i]=v;save();
   if(valid(v)&&e.inputType&&e.inputType.indexOf('insert')===0){
     var all=ol.children[d-1].querySelectorAll('.t'),k;
-    for(k=i+1;k<6;k++){if(all[k].offsetParent!==null){all[k].focus();break;}}
+    for(k=i+1;k<4;k++){if(all[k].offsetParent!==null){all[k].focus();break;}}
   }
 });
 ol.addEventListener('focusout',function(e){
@@ -412,8 +412,14 @@ ol.addEventListener('click',function(e){
 });
 
 /* ---------- dados e opções ---------- */
-$('#nome').addEventListener('input',function(){perfil.nome=this.value;store.set('fp:perfil',perfil);});
-$('#horario').addEventListener('input',function(){perfil.horario=this.value;store.set('fp:perfil',perfil);});
+$('#nome').addEventListener('input',function(){perfil.nome=this.value;store.set('fl:perfil',perfil);});
+$('#posto').addEventListener('input',function(){perfil.posto=this.value;store.set('fl:perfil',perfil);});
+selFun.addEventListener('change',function(){
+  perfil.funcao=this.value;store.set('fl:perfil',perfil);
+  var o=this.value==='outro';$('#outroWrap').hidden=!o;
+  if(o)$('#funcaoOutro').focus();
+});
+$('#funcaoOutro').addEventListener('input',function(){perfil.funcaoOutro=this.value;store.set('fl:perfil',perfil);});
 selMes.addEventListener('change',function(){mes=+this.value;loadSheet();paint();});
 $('#ano').addEventListener('input',function(){
   this.value=this.value.replace(/\D/g,'').slice(0,4);
@@ -421,7 +427,7 @@ $('#ano').addEventListener('input',function(){
 });
 Array.prototype.forEach.call(document.querySelectorAll('input[name="turno"]'),function(r){
   r.addEventListener('change',function(){
-    perfil.turno=this.value;store.set('fp:perfil',perfil);applyTurno();
+    perfil.turno=this.value;store.set('fl:perfil',perfil);applyTurno();
     toast('Horários do outro turno continuam guardados');
   });
 });
@@ -464,13 +470,8 @@ $('#btnClear').addEventListener('click',function(){
     return;
   }
   clearArmed=false;clearTimeout(clearT);b.textContent='Limpar o mês';
-  sheet.t={};sheet.s={};sheet.mark={};sheet.footOff=false;save();paint();toast('Mês limpo');
+  sheet.t={};sheet.s={};sheet.mark={};save();paint();toast('Mês limpo');
 });
-$('#btnFoot').addEventListener('click',function(){
-  if(!sig){pending={type:'foot'};openPad();return;}
-  sheet.footOff=!sheet.footOff;save();paintFoot();
-});
-
 /* ---------- assinatura ---------- */
 var cv=$('#pad'),ctx=cv.getContext('2d'),dpr=1,drawing=false,strokes=[],cur=null,cw0=0,ch0=0,PEN=2.4,PEN_SAVE=7;
 function strokePath(pts,c){
@@ -571,7 +572,6 @@ $('#padSave').addEventListener('click',function(){
   sig=s;store.set('fp:assinatura',sig);closePad();
   var pd=pending;pending=null;
   if(pd&&pd.type==='day'){sheet.s[pd.d]=true;save();}
-  else if(pd&&pd.type==='foot'){sheet.footOff=false;save();}
   paint();
   if(pd&&pd.type==='all')signAll();
   else if(pd&&pd.type==='pdf')$('#btnPdf').click();
@@ -595,91 +595,73 @@ function placeSig(doc,x,y,bw,bh,st){
   else if(st>1){iw=Math.min(iw*st,bw);}
   doc.addImage(sig.url,'PNG',x+(bw-iw)/2,y+(bh-ih)/2,iw,ih,'assinatura');
 }
+var LOGO='data:image/jpeg;base64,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';
 function buildPdf(){
   var J=window.jspdf&&window.jspdf.jsPDF;
   if(!J)throw new Error('biblioteca de PDF não carregou');
-  var doc=new J({unit:'mm',format:'a4',compress:true});
-  var k=0.2561;function X(v){return v*k;}
-  var cx=[27,97,183,263,351,430,519,607,793].map(X);
-  var yTop=X(200),yH1=X(225),yH2=X(249),yEnd=X(1021),yExtra=X(1045),yBot=X(1128);
-  var rh=(yEnd-yH2)/31,max=dim(),i,d;
-  doc.setLineWidth(0.2);doc.setDrawColor(0,0,0);doc.setTextColor(0,0,0);
+  var doc=new J({unit:'pt',format:'a4',compress:true});
+  var L=42,R=549.6,T=72.2,B=738.5;
+  var cx=[42,62.9,124.2,199.9,275.7,337.7,549.6];
+  var yH=181.7,y0=199.2,rh=17.4,max=dim(),i,d;
+  doc.setDrawColor(0,0,0);doc.setTextColor(0,0,0);
 
-  doc.setFont('times','bold');doc.setFontSize(10.5);
-  doc.text('Registro de Frequência',X(345),X(66),{align:'center'});
-  doc.setFont('times','normal');doc.setFontSize(7.6);
-  doc.text('Empresa: JURISEG SEGURANÇA E VIGILÂNCIA LTDA',X(58),X(94));
-  doc.text('Endereço: Rua: Europa, 416 Bairro : Centro: 83.323-300',X(58),X(118));
-  doc.text('CNPJ: 07.658.074/0001-69',X(603),X(98));
-  doc.text('Mês:',X(603),X(72));doc.text('Ano:',X(661),X(72));
-  doc.line(X(626),X(74),X(655),X(74));doc.line(X(686),X(74),X(752),X(74));
-  doc.text('Nome Empregado:',X(58),X(142));
-  doc.text('Horário:',X(512),X(142));
-  doc.line(X(159),X(144),X(505),X(144));doc.line(X(554),X(144),X(664),X(144));
+  /* quadro e grade */
+  doc.setLineWidth(0.9);doc.rect(L,T,R-L,B-T);
+  doc.setLineWidth(0.6);
+  doc.line(L,yH,R,yH);
+  for(i=0;i<=31;i++){var yy=y0+i*rh;doc.line(L,yy,R,yy);}
+  [1,2,3,4,5].forEach(function(c){doc.line(cx[c],yH,cx[c],B);});
 
+  /* cabeçalho */
+  try{doc.addImage(LOGO,'JPEG',50.5,76.2,166.5,48.7);}catch(e){}
   doc.setFont('helvetica','bold');
-  doc.setFontSize(9);doc.text(String(mes),X(640.5),X(71.5),{align:'center'});
-  doc.text(String(ano),X(719),X(71.5),{align:'center'});
-  var nm=(perfil.nome||'').toUpperCase();fitText(doc,nm,X(340),9,6);doc.text(nm,X(163),X(141.5));
-  var hr=perfil.horario||'';fitText(doc,hr,X(106),8.5,5.5);doc.text(hr,X(557),X(141.5));
+  fitText(doc,'CONTROLE DE HORÁRIO MENSAL',142,9,6);doc.text('CONTROLE DE HORÁRIO MENSAL',413.3,96.8,{align:'center'});
+  fitText(doc,'ESCALA LIVRE',142,9,6);doc.text('ESCALA LIVRE',413.3,110.4,{align:'center'});
+  var emp='JURISEG PRESTAÇÃO DE SERVIÇOS LTDA   -   CNPJ: 04.612.943/0001-26';
+  fitText(doc,emp,412,14,9);doc.text(emp,44.4,141.2);
 
-  doc.setFont('times','normal');doc.setFontSize(6.8);
-  var par='De conformidade com as portarias MTB nº 3162/82 e 3081/84, este registro de freqüência substitui, para todo o efeito, o quadro de horários de trabalho, aprovado pela Subsecretaria do Trabalho do MTB, conforme ofício SPT/GAB/DAF nº 29/84.';
-  doc.text(doc.splitTextToSize(par,X(640)),X(58),X(166),{lineHeightFactor:2});
+  function campo(label,lx,base,lineEnd,val,center){
+    doc.setFont('helvetica','bold');doc.setFontSize(10);
+    doc.text(label,lx,base);
+    var ls=lx+doc.getTextWidth(label)+2,ly=base+1.2;
+    doc.setLineWidth(0.6);doc.line(ls,ly,lineEnd,ly);
+    if(val){
+      doc.setFont('helvetica','bold');fitText(doc,val,lineEnd-ls-6,10.5,6);
+      doc.text(val,center?(ls+lineEnd)/2:ls+3,base-1.6,{align:center?'center':'left'});
+    }
+  }
+  campo('FUNCIONÁRIO:',44.1,159.2,539.3,(perfil.nome||'').toUpperCase());
+  campo('FUNÇÃO:',44.2,178.7,258.6,funcaoTexto().toUpperCase());
+  campo('MÊS:',277.8,178.7,396.4,String(mes),true);
+  campo('ANO:',401.0,178.7,543.7,String(ano),true);
+  campo('POSTO DE SERVIÇO:',44.1,767.2,471.8,(perfil.posto||'').toUpperCase());
 
-  /* grade da tabela */
-  doc.rect(cx[0],yTop,cx[8]-cx[0],yExtra-yTop);
-  doc.line(cx[1],yTop,cx[1],yExtra);doc.line(cx[5],yTop,cx[5],yExtra);doc.line(cx[7],yTop,cx[7],yExtra);
-  [2,3,4,6].forEach(function(c){doc.line(cx[c],yH1,cx[c],yExtra);});
-  doc.line(cx[1],yH1,cx[8],yH1);
-  for(i=0;i<=31;i++){var yy=yH2+i*rh;doc.line(cx[0],yy,cx[8],yy);}
-  doc.line(cx[0],yExtra,cx[8],yExtra);
-
-  doc.setFont('times','bold');doc.setFontSize(8);
-  doc.text('DIA',(cx[0]+cx[1])/2,X(230),{align:'center'});
-  doc.text('1º TURNO',(cx[1]+cx[5])/2,X(217),{align:'center'});
-  doc.text('2º TURNO',(cx[5]+cx[7])/2,X(217),{align:'center'});
-  doc.text('ASSINATURA',(cx[7]+cx[8])/2,X(217),{align:'center'});
-  doc.setFont('times','normal');doc.setFontSize(6.5);
-  ['ENTRADA','SAÍDA','ENTRADA','SAÍDA','ENTRADA','SAÍDA'].forEach(function(l,c){
-    doc.text(l,(cx[c+1]+cx[c+2])/2,X(242),{align:'center'});
+  /* títulos das colunas */
+  doc.setFont('helvetica','bold');
+  [['DIA',0],['ENTRADA',1],['INT/ENTRADA',2],['INT/SAÍDA',3],['SAÍDA',4],['ASSINATURA',5]].forEach(function(h){
+    var c0=cx[h[1]],c1=cx[h[1]+1];
+    fitText(doc,h[0],c1-c0-3,9,6);
+    doc.text(h[0],(c0+c1)/2,195.8,{align:'center'});
   });
 
+  /* dias */
   for(d=1;d<=31;d++){
-    var ry=yH2+(d-1)*rh,ty=ry+rh/2+1.1;
-    doc.setFont('times','normal');doc.setFontSize(8);
+    var ry=y0+(d-1)*rh,ty=ry+rh/2+3.4;
+    doc.setFont('helvetica','normal');doc.setFontSize(9.5);
     doc.text(String(d),(cx[0]+cx[1])/2,ty,{align:'center'});
     if(d>max)continue;
     var mkd=sheet.mark[d];
     if(mkd){
       var wd=MK[mkd].toUpperCase();
-      doc.setFont('helvetica','bold');fitText(doc,wd,cx[3]-cx[2]-2.5,8,5.5);
+      doc.setFont('helvetica','bold');fitText(doc,wd,56,8,5.5);
       turnoIdx().forEach(function(c){doc.text(wd,(cx[c+1]+cx[c+2])/2,ty,{align:'center'});});
     }else{
       var arr=sheet.t[d]||[];
-      doc.setFont('helvetica','normal');doc.setFontSize(8.5);
+      doc.setFont('helvetica','normal');doc.setFontSize(10);
       turnoIdx().forEach(function(c){if(arr[c])doc.text(arr[c],(cx[c+1]+cx[c+2])/2,ty,{align:'center'});});
     }
-    if(sheet.s[d]&&sig)placeSig(doc,cx[7]+0.8,ry+0.3,cx[8]-cx[7]-1.6,rh-0.6,1.5);
+    if(sheet.s[d]&&sig)placeSig(doc,cx[5]+1.5,ry+0.8,cx[6]-cx[5]-3,rh-1.6,1.6);
   }
-
-  /* resumo geral e assinatura do empregado */
-  doc.rect(cx[0],yExtra,cx[6]-cx[0],yBot-yExtra);
-  doc.rect(cx[6],yExtra,cx[8]-cx[6],yBot-yExtra);
-  doc.line(cx[0],X(1070),cx[6],X(1070));doc.line(cx[0],X(1097),cx[6],X(1097));
-  [1,2,3,4,5].forEach(function(c){doc.line(cx[c],X(1070),cx[c],yBot);});
-  doc.setFont('times','bold');doc.setFontSize(9);
-  doc.text('RESUMO GERAL',(cx[0]+cx[6])/2,X(1062),{align:'center'});
-  doc.setFont('times','normal');doc.setFontSize(6.3);
-  ['H.NORMAIS','H.EXTRAS','DSR','AD.NOT.','% AD.NOT.','VISTO ADM.'].forEach(function(l,c){
-    doc.text(l,(cx[c]+cx[c+1])/2,X(1082),{align:'center'});
-  });
-  var mx=(cx[6]+cx[8])/2;
-  doc.setFontSize(7);
-  doc.text('Reconheço a exatidão destas afirmações',mx,X(1060),{align:'center'});
-  doc.line(X(570),X(1100),X(790),X(1100));
-  doc.text('Empregado',mx,X(1112),{align:'center'});
-  if(!sheet.footOff&&sig)placeSig(doc,X(560),X(1063),X(790)-X(560),X(1099)-X(1063),1.4);
   return doc.output('blob');
 }
 
@@ -687,14 +669,15 @@ function slug(s){
   return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'Funcionario';
 }
 $('#btnPdf').addEventListener('click',function(){
-  if(!(perfil.nome||'').trim()){$('#nome').focus();toast('Preencha o nome do empregado');return;}
+  if(!(perfil.nome||'').trim()){$('#nome').focus();toast('Preencha o nome do funcionário');return;}
+  if(!funcaoTexto()){(perfil.funcao==='outro'?$('#funcaoOutro'):selFun).focus();toast('Escolha ou digite sua função');return;}
   if(!sig){pending={type:'pdf'};openPad();toast('Desenhe sua assinatura para gerar o PDF');return;}
   var bad=null,bl=ol.querySelectorAll('.day:not([hidden]) .t.bad');
   for(var q=0;q<bl.length;q++){if(bl[q].offsetParent!==null){bad=bl[q];break;}}
   if(bad){bad.scrollIntoView({block:'center'});bad.focus();toast('Corrija os horários em vermelho (formato 18:56)');return;}
   try{
     var blob=buildPdf();
-    var name='Folha Ponto '+pad2(mes)+'-'+ano+'.pdf';
+    var name='Folha Ponto Livre '+pad2(mes)+'-'+ano+'.pdf';
     fileOut=(typeof File==='function')?new File([blob],name,{type:'application/pdf'}):blob;
     fileOut.__name=name;
     var kb=Math.max(1,Math.round(blob.size/1024));
@@ -707,7 +690,7 @@ $('#btnPdf').addEventListener('click',function(){
 });
 $('#outClose').addEventListener('click',function(){$('#outSheet').hidden=true;document.body.style.overflow='';});
 $('#outShare').addEventListener('click',function(){
-  navigator.share({files:[fileOut],title:'Folha de Ponto'}).catch(function(e){if(e&&e.name!=='AbortError')toast('Não foi possível compartilhar');});
+  navigator.share({files:[fileOut],title:'Folha de Ponto Livre'}).catch(function(e){if(e&&e.name!=='AbortError')toast('Não foi possível compartilhar');});
 });
 $('#outSave').addEventListener('click',function(){
   var name=fileOut.__name||'Folha_Ponto.pdf';
